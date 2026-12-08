@@ -1,1 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Lopez | Web Development &amp; Analytics Portfolio</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .portfolio-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .portfolio-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-header h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-header p {
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .section-heading {
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .work-preview {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #ffffff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work-preview.analytics-theme {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    }
+
+    .work-preview.ux-theme {
+      background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);
+    }
+
+    .preview-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .preview-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .metric-chip strong {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .metric-chip span {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .work-body {
+      padding: 22px;
+    }
+
+    .work-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .work-body p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .deliverables-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .deliverables-list li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .work-footer {
+      padding: 0 22px 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-container">
+    <header class="portfolio-header">
+      <span class="eyebrow">Bilingual Web Developer &amp; Data Analyst · EN / ES</span>
+      <h1>Fast, Mobile-First Websites &amp; Conversion Analytics</h1>
+      <p>
+        I build lightweight, conversion-focused landing pages and clean analytics architectures so
+        businesses can reduce mobile friction and measure every lead accurately.
+      </p>
+      <div class="stack-pills">
+        <span class="stack-pill">HTML5 / CSS3 / JS</span>
+        <span class="stack-pill">Responsive UX</span>
+        <span class="stack-pill">Google Analytics 4 (GA4)</span>
+        <span class="stack-pill">Google Tag Manager (GTM)</span>
+        <span class="stack-pill">SQL &amp; Python</span>
+        <span class="stack-pill">Looker Studio</span>
+      </div>
+    </header>
+
+    <h2 class="section-heading">Selected Freelance Samples</h2>
+
+    <div class="showcase-grid">
+      <!-- Sample 1 -->
+      <article class="work-card">
+        <div>
+          <div class="work-preview">
+            <span class="preview-tag">Landing Page &amp; CRO</span>
+            <div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Local Clinic Conversion Landing Page</h3>
+              <div class="preview-metrics">
+                <div class="metric-chip">
+                  <strong>&lt; 1.2s</strong>
+                  <span>Mobile Load Time</span>
+                </div>
+                <div class="metric-chip">
+                  <strong>100%</strong>
+                  <span>Responsive Layout</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Service Business Lead-Gen Page</h3>
+            <p>
+              High-clarity landing page engineered for mobile visitors, featuring fast booking CTAs,
+              structured service cards, and zero bloated scripts.
+            </p>
+            <ul class="deliverables-list">
+              <li>Semantic HTML5, CSS Grid &amp; vanilla JS</li>
+              <li>Mobile-first hierarchy &amp; accessible contrast</li>
+              <li>On-page technical SEO &amp; Open Graph metadata</li>
+            </ul>
+          </div>
+        </div>
+        <div class="work-footer">
+          <a class="btn btn-primary" href="#demo-clinic">Live Demo</a>
+          <a class="btn" href="#case-1">Technical Notes</a>
+        </div>
+      </article>
+
+      <!-- Sample 2 -->
+      <article class="work-card">
+        <div>
+          <div class="work-preview analytics-theme">
+            <span class="preview-tag">GA4 + GTM + Looker Studio</span>
+            <div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 6px;">End-to-End Funnel &amp; Event Tracking</h3>
+              <div class="preview-metrics">
+                <div class="metric-chip">
+                  <strong>8 Events</strong>
+                  <span>Custom GTM Triggers</span>
+                </div>
+                <div class="metric-chip">
+                  <strong>Live KPI</strong>
+                  <span>Looker Studio View</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Web Analytics &amp; Attribution Foundation</h3>
+            <p>
+              Complete tracking implementation mapping form submissions, outbound clicks, and scroll
+              milestones directly into GA4 and an executive Looker Studio report.
+            </p>
+            <ul class="deliverables-list">
+              <li>Custom Google Tag Manager dataLayer events</li>
+              <li>GA4 conversion validation &amp; UTM hygiene</li>
+              <li>Automated KPI dashboard in Looker Studio</li>
+            </ul>
+          </div>
+        </div>
+        <div class="work-footer">
+          <a class="btn btn-primary" href="#demo-analytics">View Dashboard</a>
+          <a class="btn" href="#case-2">Tracking Spec</a>
+        </div>
+      </article>
+
+      <!-- Sample 3 -->
+      <article class="work-card">
+        <div>
+          <div class="work-preview ux-theme">
+            <span class="preview-tag">Interactive Catalog &amp; Filtering</span>
+            <div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Dynamic Multi-Filter Directory UI</h3>
+              <div class="preview-metrics">
+                <div class="metric-chip">
+                  <strong>Zero Deps</strong>
+                  <span>Pure Vanilla JS</span>
+                </div>
+                <div class="metric-chip">
+                  <strong>EN / ES</strong>
+                  <span>Auto-Detect i18n</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Bilingual Interactive Catalog &amp; Detail View</h3>
+            <p>
+              Client-side searchable directory with instant multi-criteria filtering, dynamic detail
+              drawers, and automatic browser language detection.
+            </p>
+            <ul class="deliverables-list">
+              <li>Real-time filtering by category, status, and year</li>
+              <li>Browser language detection + persistent toggle</li>
+              <li>Print-friendly layout &amp; clean state management</li>
+            </ul>
+          </div>
+        </div>
+        <div class="work-footer">
+          <a class="btn btn-primary" href="#demo-catalog">Live Demo</a>
+          <a class="btn" href="#case-3">Code Architecture</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
